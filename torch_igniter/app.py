@@ -3,7 +3,11 @@ Torch igniter explorer -- Streamlit front end for torch_igniter.py.
 
     streamlit run app.py
 
-Tabs
+Two igniter types, picked at the top of the sidebar:
+  IGN-V6 swirl     metering orifices, two-phase N2O holes, ethanol swirl element (app_v6.py, ign_v6.py)
+  V1-V4 doublet    single unlike doublet (this file, torch_igniter.py)
+
+Tabs (doublet)
   Design      nominal point, throat, chamber volume / L*, doublet geometry
   Off-design  sweep one input (feed pressure, N2O temperature, c* efficiency, ...)
   Test data   enter or upload measured runs and compare them with the model
@@ -22,6 +26,14 @@ from plotly.subplots import make_subplots
 import torch_igniter as ti
 
 st.set_page_config(page_title="Torch igniter", layout="wide")
+
+KIND = st.sidebar.radio("Igniter", ["IGN-V6 swirl", "V1-V4 doublet"], horizontal=True,
+                        help="IGN-V6: metering orifices + swirl injector. V1-V4: single impinging doublet.")
+if KIND == "IGN-V6 swirl":
+    import app_v6
+
+    app_v6.render()
+    st.stop()
 
 INK, MUTED, GRID = "#111111", "#8a8f98", "#ececec"
 COL = {"spi": "#2b6cb0", "dyer": "#111111", "hem": "#dd6b20", "ox": "#2b6cb0", "fu": "#dd6b20"}
