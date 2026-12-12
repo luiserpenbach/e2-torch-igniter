@@ -299,8 +299,8 @@ def render():
         st.dataframe(env.round(2), hide_index=True, width="stretch")
 
         st.markdown("**Metering orifice trim map** at the sidebar feed: O/F (left) and pc in bar (right)")
-        dns = tuple(round(d_n2o + s, 2) for s in (-0.02, 0.0, 0.02))
-        des = tuple(round(d_eth + s, 2) for s in (-0.02, 0.0, 0.02))
+        dns = tuple(round(d_n2o + s, 2) for s in (-0.1, 0.0, 0.1))  # orifices come in 0.1 mm steps
+        des = tuple(round(d_eth + s, 2) for s in (-0.1, 0.0, 0.1))
         of_map, pc_map = c_trim(v, f, dns, des)
         c1, c2 = st.columns(2)
         c1.dataframe(of_map.round(2), width="stretch")
