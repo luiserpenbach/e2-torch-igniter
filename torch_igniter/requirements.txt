@@ -2,6 +2,7 @@ numpy
 scipy
 pandas
 CoolProp
+cantera      # IGN-V6 combustion (equilibrium c*, power split)
 streamlit
 plotly
 # optional: rocketcea  (better c*(O/F); falls back to the CEA table otherwise)
