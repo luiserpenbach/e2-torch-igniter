@@ -8,3 +8,7 @@ The same notebook lives in `e2-propulsion-tools/torch_igniter_analysis/ign_v6/`;
 pip install numpy scipy pandas matplotlib cantera CoolProp jupyter ipywidgets
 jupyter notebook ign_v6_sizing.ipynb
 ```
+
+## Reference drawings
+
+`python ign_v6_drawings.py drawings` writes seven dimensioned reference drawings (PNG and SVG) from the parameter block at the top of the script: general arrangement, injector head detail, injector face and flange, swirl element, throat disc, spray layout and pressure ladder. The PNGs are in `drawings/`. They are a reference for building the NX model, which stays the master geometry.
