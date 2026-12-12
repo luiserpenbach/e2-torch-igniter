@@ -45,10 +45,10 @@ PORT_THROAT_AREA_MIN = 1.64
 class V6:
     """IGN-V6 hardware. Lengths in m, angles in deg."""
     name: str = "Main (Ø7 port)"
-    d_n2o: float = 0.71e-3        # N2O metering orifice
+    d_n2o: float = 0.70e-3        # N2O metering orifice (orifices come in 0.1 mm steps)
     d_eth: float = 0.40e-3        # ethanol metering orifice
     cd_n2o: float = 0.80          # Dyer Cd (0.7-0.97 is the largest uncertainty)
-    cd_eth: float = 0.65
+    cd_eth: float = 0.80          # same orifice type as the N2O side
     n_holes: int = 4              # N2O injection holes
     d_hole: float = 1.0e-3
     cd_hole: float = 0.70
