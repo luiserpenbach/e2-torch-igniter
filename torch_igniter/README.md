@@ -9,12 +9,12 @@ Streamlit app with two igniter types, chosen at the top of the sidebar:
 
     pip install -r requirements.txt
     streamlit run app.py
-    python ign_v6.py               # IGN-V6 main and low-flow design points
+    python ign_v6.py               # IGN-V6 design point
     python torch_igniter.py        # doublet design point + N2O temperature sweep
 
 ## IGN-V6 tabs
 
-- **Design:** pick the configuration (Main, new E2 heads with the Ø7 port; Low-flow, old heads with the Ø5 port) and change orifices, Cds, injector, chamber and feed in the sidebar. Shows pc, flow, O/F, hot-gas / total power, the share of E2 flow the torch can heat to 1000 K, a chamber side cut with the swirl cone, N2O streams and plugs, the injector face, and the flow, power and spray tables. Warnings for a choking port, liquid N2O at the holes and pc above 25 bar.
+- **Design:** change orifices, Cds, injector, chamber and feed in the sidebar. Shows pc, flow, O/F, hot-gas / total power, the share of E2 flow the torch can heat to 1000 K, a chamber side cut with the swirl cone, N2O streams and plugs, the injector face, and the flow, power and spray tables. Warnings for a choking port, liquid N2O at the holes and pc above 25 bar.
 - **Off-design:** sweep N2O temperature, feed pressure, N2O metering orifice Cd, E2 back pressure or c* efficiency; feed envelope (90-100 bar, 5-30 C); metering orifice trim map around the current sizes.
 - **Test data:** enter or upload runs. CSV columns:
   `run, pc_bar, p_feed_ox_bar, p_feed_fu_bar, p_ring_ox_bar, p_ring_fu_bar, T_ox_C, mdot_ox_gs, mdot_fu_gs`.

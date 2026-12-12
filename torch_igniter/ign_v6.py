@@ -73,10 +73,6 @@ class V6:
 
 
 MAIN = V6()
-LOW = V6(name="Low-flow (Ø5 port)", d_n2o=0.50e-3, d_eth=0.30e-3, n_holes=2, r_hole=4.5e-3,
-         d_swirl=0.8e-3, swirl_arm=2.2e-3, d_swirl_inlet=0.8e-3, D_swirl_ch=5.2e-3, d_t=3.9e-3,
-         D_ch=16e-3, L_ch=45e-3, wall=4e-3, d_exit=10e-3, throat_land=1.5e-3, d_port=5e-3)
-PRESETS = {MAIN.name: MAIN, LOW.name: LOW}
 
 
 @dataclass(frozen=True)
@@ -317,7 +313,7 @@ def evaluate_test(v: V6, pc: float, p_ox: float, p_fu: float, T_ox: float, p_rin
 
 # =========================================================================== CLI
 def main():
-    for v in (MAIN, LOW):
+    for v in (MAIN,):
         r = operating_point(v, Feed())
         g = geometry(v)
         s = spray_layout(v, r["me"])

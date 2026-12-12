@@ -154,10 +154,8 @@ def face_view(v: v6.V6, lay: dict, holes_az) -> go.Figure:
 # =========================================================================== page
 def render():
     sb = st.sidebar
-    preset = sb.selectbox("Configuration", list(v6.PRESETS), help="Main: new E2 heads with the Ø7 port. "
-                          "Low-flow: old E2 heads with the Ø5 port.")
-    b = v6.PRESETS[preset]
-    k = preset  # widget keys per preset, so switching preset restores its values
+    b = v6.MAIN
+    k = "v6"  # widget key prefix
     mm = lambda x: x * 1e3
 
     sb.markdown("### Metering orifices")
