@@ -24,8 +24,10 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 import torch_igniter as ti
+from access import require_password
 
 st.set_page_config(page_title="Torch igniter", layout="wide")
+require_password()
 
 KIND = st.sidebar.radio("Igniter", ["IGN-V6 swirl", "V1-V4 doublet"], horizontal=True,
                         help="IGN-V6: metering orifices + swirl injector. V1-V4: single impinging doublet.")

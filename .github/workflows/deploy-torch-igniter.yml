@@ -1,0 +1,24 @@
+# Deploys torch_igniter/ to Fly.io on every push to main that touches it.
+# Needs the repository secret FLY_API_TOKEN (fly tokens create deploy -a e2-torch-igniter).
+name: Deploy torch igniter app
+
+on:
+  push:
+    branches: [main]
+    paths: ["torch_igniter/**", ".github/workflows/deploy-torch-igniter.yml"]
+  workflow_dispatch:
+
+concurrency: deploy-torch-igniter
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: torch_igniter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
