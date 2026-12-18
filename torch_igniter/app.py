@@ -15,6 +15,7 @@ Tabs (doublet)
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from dataclasses import replace
 
 import numpy as np
@@ -25,7 +26,7 @@ from plotly.subplots import make_subplots
 
 import torch_igniter as ti
 
-st.set_page_config(page_title="Torch igniter", layout="wide")
+st.set_page_config(page_title="Torch igniter", page_icon=str(Path(__file__).with_name("hopper-icon.png")), layout="wide")
 
 KIND = st.sidebar.radio("Igniter", ["IGN-V6 swirl", "V1-V4 doublet"], horizontal=True,
                         help="IGN-V6: metering orifices + swirl injector. V1-V4: single impinging doublet.")
